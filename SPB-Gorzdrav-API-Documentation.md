@@ -1,5 +1,12 @@
 # SPB GorZrdav API
 
+## Service
+Url:<br/>
+[`https://api.gorzdrav.spb.ru/Service/HubService.svc?wsdl`](https://api.gorzdrav.spb.ru/Service/HubService.svc?wsdl)
+
+Xsd:<br/>
+[`https://api.gorzdrav.spb.ru/Service/HubService.svc?xsd=xsd2`](https://api.gorzdrav.spb.ru/Service/HubService.svc?xsd=xsd2)
+
 ## Endpoints
 ### Service Free Schedule Description
 Url:<br/>
