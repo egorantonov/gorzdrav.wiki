@@ -383,7 +383,7 @@ Parameters:
 |lpuId     |query|integer   |**required**|ID of a healthcare unit|317|
 |lastName  |query|string    |**required**|Patient Last Name    |Иванов|
 |firstName |query|string    |**required**|Patient First Name   |Иван|
-|MiddleName|query|string    |**required**|Patient Middle Name  |Иванович|
+|middleName|query|string    |**required**|Patient Middle Name  |Иванович|
 |birthdate |query|datetime  |**required**|Patient Birth Date   |1991-11-11T00:00:00|
 |source    |query|string    |optional    |(?) API Call Source  |service-free-schedule:860|
 |birthdateValue|query|string|optional    |(?) Birth Date value |11.11.1991|
@@ -409,13 +409,51 @@ Url:<br/>
 [`https://gorzdrav.spb.ru/_api/api/v2/appointment/create`](https://gorzdrav.spb.ru/_api/api/v2/appointment/create)
 
 Type:<br/>
-(?) `POST`
+`POST`
 
 Parameters:
-**`TBD`**
+`none`
+
+Body:
+
+<details>
+<summary>Example (JSON)</summary> 
+
+``` JSON
+{
+    "esiaId": "000000000",
+    "lpuId": "481",
+    "patientId": "0000000",
+    "appointmentId": "738_2023-04-11_09:30:00",
+    "referralId": null,
+    "ipmpiCardId": "1670097a-1d3b-4946-a7a1-a84d20f34550",
+    "recipientEmail": "user@example.com",
+    "patientLastName": "Иванов",
+    "patientFirstName": "Иван",
+    "patientMiddleName": "Иванович",
+    "patientBirthdate": "1991-01-01T00:00:00",
+    "room": "213",
+    "num": "6",
+    "address": "196626, Санкт-Петербург, Пушкинский район, пос. Шушары, Валдайская улица, дом 4, к.1, стр.1"
+}
+```
+</details>
 
 Response:
 **`TBD`**
+
+<details>
+<summary>Example (JSON)</summary> 
+
+``` JSON
+{
+  "success": true,
+  "errorCode": 0,
+  "message": null,
+  "stackTrace": null
+}
+```
+</details>
 
 ***
 
@@ -482,3 +520,49 @@ Parameters:
 }
 ```
 </details>
+
+
+***
+
+### Cancel the appointment
+Url:<br/>
+[`https://gorzdrav.spb.ru/_api/api/v2/appointment/cancel`](https://gorzdrav.spb.ru/_api/api/v2/appointment/cancel)
+
+Type:<br/>
+`POST`
+
+Parameters:
+`none`
+
+Body:
+**`TBD`**
+
+<details>
+<summary>Example (JSON)</summary> 
+
+``` JSON
+{
+    "appointmentId": "14643472",
+    "lpuId": "481",
+    "patientId": "1710996",
+    "esiaId": "1035115414"
+}
+```
+</details>
+
+Response:
+**`TBD`**
+
+<details>
+<summary>Example (JSON)</summary> 
+
+``` JSON
+{
+  "result": true,
+  "success": true,
+  "errorCode": 0,
+  "message": null,
+  "stackTrace": null
+}
+```
+</example>
