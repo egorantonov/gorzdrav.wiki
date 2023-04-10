@@ -68,7 +68,7 @@ Type:<br/>
 
 ***
 
-### District Medical Units
+### LPUs
 Url:<br/>
 [`https://gorzdrav.spb.ru/_api/api/v2/shared/district/{districtId}/lpus`](https://gorzdrav.spb.ru/_api/api/v2/shared/district/{districtId}/lpus)
 
@@ -110,6 +110,57 @@ Parameters:
       "covidVaccination": true,
       "inDepthExamination": true
     },
+  ],
+  "success": true,
+  "errorCode": 0,
+  "message": null,
+  "stackTrace": null
+}
+```
+</details>
+
+***
+
+### LPUs (using OMS insurance number)
+Url:<br/>
+[`https://gorzdrav.spb.ru/_api/api/v2/oms/attachment/lpus?polisN={polisN}`](https://gorzdrav.spb.ru/_api/api/v2/oms/attachment/lpus?polisN={polisN})
+
+Type:<br/>
+`GET`
+
+Parameters:
+|Name      |Type|Value Type|Value       |Description            |Example|
+|---|---|---|---|---|---|
+|polisN|url |number   |**required**|OMS insurance number|7800000000000000|
+
+<details>
+<summary>Response (JSON)</summary>
+
+``` JSON 
+{
+  "result": [
+        {
+            "id": 31,
+            "description": "Виста-Мед",
+            "district": 16,
+            "districtId": 16,
+            "districtName": "Пушкинский",
+            "isActive": true,
+            "lpuFullName": "СПб ГБУЗ \"Городская поликлиника №60\" Поликлиническое отделение №66",
+            "lpuShortName": "ГП №60 ПО №66",
+            "lpuType": "Поликлиника взрослая",
+            "oid": null,
+            "partOf": 1,
+            "headOrganization": "99db13a5-3e66-43df-83cc-3d9b36e4fff2",
+            "organization": "e8fa4bbc-c1dc-4e68-956c-ff4dd558b6b7",
+            "address": "196601, Санкт-Петербург, г. Пушкин, ул. Московская, д. 15",
+            "phone": "(812) 246-99-16",
+            "email": "p60@zdrav.spb.ru",
+            "longitude": "30.406445",
+            "latitude": "59.719655",
+            "covidVaccination": true,
+            "inDepthExamination": true
+        },{},{},{}
   ],
   "success": true,
   "errorCode": 0,
@@ -544,8 +595,8 @@ Body:
 {
     "appointmentId": "14643472",
     "lpuId": "481",
-    "patientId": "1710996",
-    "esiaId": "1035115414"
+    "patientId": "0000000",
+    "esiaId": "0000000000"
 }
 ```
 </details>
