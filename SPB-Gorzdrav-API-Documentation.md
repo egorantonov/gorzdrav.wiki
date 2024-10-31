@@ -68,7 +68,51 @@ Type:<br/>
 
 ***
 
-### LPUs
+### LPUs (all)
+[`https://gorzdrav.spb.ru/_api/api/v2/shared/lpus`](https://gorzdrav.spb.ru/_api/api/v2/shared/lpus)
+
+Type:<br/>
+`GET`
+
+<details>
+<summary>Response (JSON)</summary>
+
+``` JSON 
+{
+  "result": [
+    {
+      "covidVaccinationTicketCount": null,
+      "covidVaccinationTicketReceiveTime": null,
+      "id": 1,
+      "description": "Ариадна",
+      "district": 1,
+      "districtId": 1,
+      "districtName": "Адмиралтейский",
+      "isActive": true,
+      "lpuFullName": "СПб ГБУЗ \"Городская поликлиника №27\"",
+      "lpuShortName": "ГП №27",
+      "lpuType": "Поликлиника взрослая",
+      "oid": null,
+      "partOf": null,
+      "headOrganization": "ab0dba1c-f83f-4605-b436-5da807187466",
+      "organization": "cd1e5bc7-70b3-474d-8e96-9a6c75e2a041",
+      "address": "190031, Санкт-Петербург, пр-кт. Вознесенский, д. 27, лит. А",
+      "phone": "(812) 246-39-90 ",
+      "email": "p27@zdrav.spb.ru",
+      "longitude": "30.307837",
+      "latitude": "59.925867",
+      "covidVaccination": true,
+      "inDepthExamination": true
+    },
+    {}]
+}
+```
+
+</details>
+
+***
+
+### LPUs (by district)
 Url:<br/>
 [`https://gorzdrav.spb.ru/_api/api/v2/shared/district/{districtId}/lpus`](https://gorzdrav.spb.ru/_api/api/v2/shared/district/{districtId}/lpus)
 
@@ -78,13 +122,17 @@ Type:<br/>
 Parameters:
 |Name      |Type|Value Type|Value       |Description            |Example|
 |---|---|---|---|---|---|
-|districtId|url |integer   |**required**|ID of a district (0-18)|16|
+|districtId|url |string|**required**|ID of a district (0-18)|16|
 
 <details>
 <summary>Response (JSON)</summary>
 
 ``` JSON 
 {
+  "success": true,
+  "errorCode": 0,
+  "message": null,
+  "stackTrace": null,
   "result": [
     {
       "covidVaccinationTicketCount": null,
@@ -231,7 +279,7 @@ Parameters:
 |Name       |Type|Value Type|Value       |Description            |Example|
 |---|---|---|---|---|---|
 |lpuId      |url |integer   |**required**|ID of a healthcare unit|31|
-|specialtyId|url |integer   |**required**|ID of a doctor         |6|
+|specialtyId|url |string    |**required**|ID of a specialty      |6|
 
 <details>
 <summary>Response (JSON)</summary>
@@ -317,7 +365,7 @@ Parameters:
 |Name       |Type|Value Type|Value       |Description            |Example|
 |---|---|---|---|---|---|
 |lpuId      |url |integer   |**required**|ID of a healthcare unit|317|
-|doctorId   |url |integer   |**required**|ID of a doctor         |35|
+|doctorId   |url |string    |**required**|ID of a doctor         |35|
 
 <details>
 <summary>Response (JSON)</summary>
@@ -386,7 +434,7 @@ Parameters:
 |Name       |Type|Value Type|Value       |Description            |Example|
 |---|---|---|---|---|---|
 |lpuId      |url |integer   |**required**|ID of a healthcare unit|317|
-|doctorId   |url |integer   |**required**|ID of a doctor         |35|
+|doctorId   |url |string    |**required**|ID of a doctor         |35|
 
 <details>
 <summary>Response (JSON)</summary>
@@ -463,7 +511,12 @@ Type:<br/>
 `POST`
 
 Parameters:
-`none`
+Parameters:
+|Name         |Type|Value Type|Value       |Description          |Example|
+|---|---|---|---|---|---|
+|lpuId        |body|integer   |**required**|ID of a healthcare unit|317|
+|patientId    |body|string    |**required**|Patient Last Name    |Иванов|
+|appointmentId|body|string    |**required**|Patient First Name   |Иван|
 
 Body:
 
@@ -520,7 +573,7 @@ Parameters:
 |Name     |Type |Value Type|Value       |Description            |Example|
 |---|---|---|---|---|---|
 |lpuId    |query|integer   |**required**|ID of a healthcare unit|317    |
-|patientId|query|integer   |**required**|Patient Medical Card   |123456 |
+|patientId|query|string    |**required**|Patient Medical Card   |123456 |
 
 <details>
 <summary>Response (JSON)</summary>
